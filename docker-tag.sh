@@ -21,6 +21,11 @@ IMAGES=(
 for IMAGE in "$FOLDER/${IMAGES[@]}"; do
     echo "Processing: $FOLDER/$IMAGE"
 
+    # Build Docker image
+    echo "Building image: $IMAGE:$LOCAL_TAG"
+    docker build -t "$IMAGE:$LOCAL_TAG" "./$IMAGE"
+
+    
     if ! docker image inspect "$FOLDER/$IMAGE:$LOCAL_TAG" >/dev/null 2>&1; then
             echo "ERROR: Local image $FOLDER/$IMAGE:$LOCAL_TAG not found. Skipping."
         continue
